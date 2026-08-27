@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#12293f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Nouka Baich: River Champions</title>
+<link rel="stylesheet" href="styles.css">
+
+<!-- ===================== INLINE SVG ART (sprite <defs>) ===================== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <!-- Player boat: wood hull + amber lateen sail, nose pointing up -->
+    <symbol id="boat" viewBox="0 0 100 100">
+      <path d="M50 6 C31 30 18 52 20 71 C22 85 34 95 50 95 C66 95 78 85 80 71 C82 52 69 30 50 6 Z" fill="#b06a3b" stroke="#7c4a27" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50 22 C38 38 31 52 32 68 C33 78 40 85 50 85 C60 85 67 78 68 68 C69 52 62 38 50 22 Z" fill="#c87a44"/>
+      <rect x="44" y="56" width="12" height="9" rx="2" fill="#7c4a27"/>
+      <line x1="50" y1="34" x2="50" y2="9" stroke="#5a3a20" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M50 12 L80 55 L50 59 Z" fill="#ffb648" stroke="#d99a2b" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M50 12 L62 36 L50 40 Z" fill="#ffd27a" opacity="0.85"/>
+    </symbol>
+    <!-- Rival 1: teal triangle sail -->
+    <symbol id="boat-rival-1" viewBox="0 0 100 100">
+      <path d="M50 6 C31 30 18 52 20 71 C22 85 34 95 50 95 C66 95 78 85 80 71 C82 52 69 30 50 6 Z" fill="#b06a3b" stroke="#7c4a27" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50 22 C38 38 31 52 32 68 C33 78 40 85 50 85 C60 85 67 78 68 68 C69 52 62 38 50 22 Z" fill="#9c5a2c"/>
+      <line x1="50" y1="34" x2="50" y2="9" stroke="#5a3a20" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M50 12 L20 55 L50 59 Z" fill="#2aa08a" stroke="#1f7a68" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M38 30 L26 48 L38 51 Z" fill="#35c0a4" opacity="0.85"/>
+    </symbol>
+    <!-- Rival 2: purple gaff sail -->
+    <symbol id="boat-rival-2" viewBox="0 0 100 100">
+      <path d="M50 6 C31 30 18 52 20 71 C22 85 34 95 50 95 C66 95 78 85 80 71 C82 52 69 30 50 6 Z" fill="#b06a3b" stroke="#7c4a27" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50 22 C38 38 31 52 32 68 C33 78 40 85 50 85 C60 85 67 78 68 68 C69 52 62 38 50 22 Z" fill="#9c5a2c"/>
+      <line x1="50" y1="34" x2="50" y2="10" stroke="#5a3a20" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M50 12 L78 28 L78 58 L50 62 L22 58 L22 28 Z" fill="#8a5fc0" stroke="#6a45a0" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="44" y="36" width="12" height="6" fill="#6a45a0" opacity="0.55"/>
+    </symbol>
+    <!-- Rival 3: orange striped sail -->
+    <symbol id="boat-rival-3" viewBox="0 0 100 100">
+      <path d="M50 6 C31 30 18 52 20 71 C22 85 34 95 50 95 C66 95 78 85 80 71 C82 52 69 30 50 6 Z" fill="#b06a3b" stroke="#7c4a27" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50 22 C38 38 31 52 32 68 C33 78 40 85 50 85 C60 85 67 78 68 68 C69 52 62 38 50 22 Z" fill="#9c5a2c"/>
+      <line x1="50" y1="34" x2="50" y2="9" stroke="#5a3a20" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M50 12 L80 55 L50 59 Z" fill="#e0703a" stroke="#b8522a" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M52 24 L70 48 L52 52 Z" fill="#b8522a" opacity="0.9"/>
+      <path d="M50 12 L62 42 L50 46 Z" fill="#f08a54" opacity="0.85"/>
+    </symbol>
+    <!-- Player flash silhouette (damage flash) -->
+    <symbol id="boat-flash" viewBox="0 0 100 100">
+      <path d="M50 6 C31 30 18 52 20 71 C22 85 34 95 50 95 C66 95 78 85 80 71 C82 52 69 30 50 6 Z" fill="#ffffff" stroke="#d9d9d9" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M50 22 C38 38 31 52 32 68 C33 78 40 85 50 85 C60 85 67 78 68 68 C69 52 62 38 50 22 Z" fill="#ececec"/>
+      <path d="M50 12 L80 55 L50 59 Z" fill="#ffffff" stroke="#e2e2e2" stroke-width="2.5" stroke-linejoin="round"/>
+    </symbol>
+    <!-- Rock -->
+    <symbol id="rock" viewBox="0 0 100 100">
+      <path d="M14 82 C 10 60 18 36 36 24 C 50 14 72 18 82 34 C 94 52 92 74 82 84 Z" fill="#8a8f98" stroke="#6e737c" stroke-width="3"/>
+      <path d="M24 72 C 22 58 30 40 42 32 C 44 46 40 62 36 76 Z" fill="#aab0ba" opacity="0.9"/>
+      <ellipse cx="62" cy="70" rx="14" ry="8" fill="#6e737c" opacity="0.6"/>
+      <circle cx="34" cy="52" r="3" fill="#6e737c"/>
+      <circle cx="52" cy="38" r="2.4" fill="#6e737c"/>
+    </symbol>
+    <!-- Sandbank -->
+    <symbol id="sandbank" viewBox="0 0 100 100">
+      <path d="M8 76 C 10 62 26 52 40 54 C 52 50 68 54 78 64 C 90 70 92 80 90 86 L 10 86 Z" fill="#e8d9a8" stroke="#cfb97e" stroke-width="3"/>
+      <path d="M20 72 Q 30 66 40 70" fill="none" stroke="#cfb97e" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M48 74 Q 58 68 68 72" fill="none" stroke="#cfb97e" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <!-- Floating log -->
+    <symbol id="log" viewBox="0 0 100 100">
+      <path d="M12 30 C 30 22 72 22 88 30 C 92 42 92 60 88 70 C 72 80 30 80 12 70 C 8 60 8 42 12 30 Z" fill="#8a5a33" stroke="#5f3a1f" stroke-width="3"/>
+      <ellipse cx="16" cy="50" rx="7" ry="18" fill="#c9a06b" stroke="#5f3a1f" stroke-width="2"/>
+      <ellipse cx="16" cy="50" rx="3" ry="9" fill="#8a5a33"/>
+      <ellipse cx="86" cy="50" rx="5" ry="15" fill="#c9a06b" stroke="#5f3a1f" stroke-width="2"/>
+      <circle cx="44" cy="40" r="4" fill="#5f3a1f"/>
+      <circle cx="58" cy="62" r="3" fill="#5f3a1f"/>
+    </symbol>
+    <!-- Buoy beacon -->
+    <symbol id="buoy" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="80" rx="22" ry="9" fill="#e05a48" stroke="#ffffff" stroke-width="3"/>
+      <rect x="45" y="38" width="10" height="40" rx="3" fill="#ffffff" stroke="#cccccc" stroke-width="2"/>
+      <rect x="45" y="56" width="10" height="12" fill="#e05a48"/>
+      <circle cx="50" cy="34" r="8" fill="#ffd84d" stroke="#d9a52b" stroke-width="2"/>
+      <circle cx="47.5" cy="31.5" r="2.5" fill="#ffffff" opacity="0.85"/>
+    </symbol>
+    <!-- Coin -->
+    <symbol id="coin" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="#ffd84d" stroke="#d9a52b" stroke-width="5"/>
+      <circle cx="50" cy="50" r="22" fill="#ffe08a"/>
+      <circle cx="50" cy="50" r="18" fill="none" stroke="#d9a52b" stroke-width="2" opacity="0.6"/>
+      <ellipse cx="40" cy="38" rx="9" ry="5" fill="#ffffff" opacity="0.8" transform="rotate(-30 40 38)"/>
+    </symbol>
+    <!-- Boost pickup -->
+    <symbol id="boost" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="36" fill="#ffb648" opacity="0.22"/>
+      <path d="M28 64 L46 50 L28 36" fill="none" stroke="#ffb648" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M52 74 L70 60 L52 46" fill="none" stroke="#ffcf8a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="78" cy="34" r="4" fill="#ffd84d"/>
+      <circle cx="26" cy="30" r="3" fill="#ffd84d" opacity="0.7"/>
+    </symbol>
+    <!-- Stamina pickup -->
+    <symbol id="stamina" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="34" fill="#6fc27a" opacity="0.25"/>
+      <path d="M50 16 C 72 38 74 58 63 71 C 55 81 45 81 37 71 C 26 58 28 38 50 16 Z" fill="#6fc27a" stroke="#4a9c56" stroke-width="3"/>
+      <path d="M50 30 L50 62" stroke="#4a9c56" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M50 40 C 56 44 58 50 56 54" fill="none" stroke="#4a9c56" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <!-- Splash (spawn) -->
+    <symbol id="splash" viewBox="0 0 100 100">
+      <g fill="#ffffff">
+        <circle cx="36" cy="56" r="16" opacity="0.9"/>
+        <circle cx="58" cy="48" r="14" opacity="0.85"/>
+        <circle cx="70" cy="62" r="12" opacity="0.8"/>
+        <circle cx="46" cy="70" r="11" opacity="0.75"/>
+        <circle cx="58" cy="66" r="9" opacity="0.7"/>
+        <circle cx="30" cy="42" r="6" opacity="0.7"/>
+        <circle cx="74" cy="44" r="5" opacity="0.7"/>
+      </g>
+    </symbol>
+    <!-- Finish flag -->
+    <symbol id="finish" viewBox="0 0 100 100">
+      <rect x="46" y="16" width="9" height="70" rx="2" fill="#7c4a27"/>
+      <rect x="55" y="16" width="36" height="9" fill="#ffffff"/>
+      <rect x="64" y="16" width="9" height="9" fill="#e05a48"/>
+      <rect x="82" y="16" width="9" height="9" fill="#e05a48"/>
+      <rect x="55" y="25" width="9" height="9" fill="#e05a48"/>
+      <rect x="73" y="25" width="9" height="9" fill="#e05a48"/>
+      <rect x="55" y="34" width="9" height="9" fill="#ffffff"/>
+      <rect x="64" y="34" width="9" height="9" fill="#e05a48"/>
+      <rect x="82" y="34" width="9" height="9" fill="#e05a48"/>
+      <rect x="55" y="43" width="9" height="9" fill="#e05a48"/>
+      <rect x="73" y="43" width="9" height="9" fill="#e05a48"/>
+    </symbol>
+    <!-- Bank decorations -->
+    <symbol id="reed" viewBox="0 0 100 100">
+      <path d="M30 90 C 28 62 34 40 24 16 C 32 44 38 66 40 90 Z" fill="#4a8f5f"/>
+      <path d="M50 92 C 48 58 54 34 48 8 C 54 38 58 64 60 92 Z" fill="#3f7a52"/>
+      <path d="M70 90 C 66 66 76 48 74 20 C 80 52 78 70 80 90 Z" fill="#4a8f5f"/>
+    </symbol>
+    <symbol id="bush" viewBox="0 0 100 100">
+      <circle cx="34" cy="52" r="20" fill="#3f7a52"/>
+      <circle cx="58" cy="42" r="16" fill="#4f915f"/>
+      <circle cx="62" cy="60" r="15" fill="#3f7a52"/>
+      <circle cx="44" cy="40" r="12" fill="#5ba06a"/>
+    </symbol>
+    <symbol id="sandpatch" viewBox="0 0 100 100">
+      <ellipse cx="50" cy="50" rx="44" ry="30" fill="#e8d9a8" opacity="0.9"/>
+      <ellipse cx="44" cy="46" rx="22" ry="12" fill="#f0e6be" opacity="0.7"/>
+    </symbol>
+  </defs>
+</svg>
+</head>
+
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- ===================== HUD (in-race) ===================== -->
+  <div id="hud" class="hidden">
+    <div class="topbar">
+      <div id="timer" class="hud-cell">1:12</div>
+      <div class="hud-cell center">
+        <div id="score">0</div>
+        <div id="combo"></div>
+      </div>
+      <div id="placement" class="hud-cell">P2/4</div>
+    </div>
+
+    <div id="champ-rail" title="Champion meter">
+      <div id="champ-label">CHAMP</div>
+      <div id="champ-pips"></div>
+    </div>
+
+    <div id="stamina-wrap">
+      <div id="stamina-label">STAMINA</div>
+      <div id="stamina-bar"><div id="stamina-fill"></div></div>
+    </div>
+
+    <button id="sprint-btn" class="touch-btn" aria-label="Sprint">SPRINT</button>
+    <button id="btn-pause" class="touch-btn small" aria-label="Pause">II</button>
+
+    <div id="center-flash"></div>
+    <div id="countdown"></div>
+    <div id="damage"></div>
+    <div id="touch-hint">Drag to steer</div>
+  </div>
+
+  <!-- ===================== SCREENS ===================== -->
+  <div id="screens">
+    <section id="screen-loading" class="screen show">
+      <div class="panel">
+        <div class="logo">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M60 6 C38 34 20 60 22 84 C24 102 40 114 60 114 C80 114 96 102 98 84 C100 60 82 34 60 6 Z" fill="#b06a3b" stroke="#7c4a27" stroke-width="4"/>
+            <path d="M60 26 L92 70 L60 75 Z" fill="#ffb648" stroke="#d99a2b" stroke-width="3"/>
+            <path d="M60 6 C45 22 34 40 32 58" fill="none" stroke="#7c4a27" stroke-width="4"/>
+          </svg>
+        </div>
+        <h1>Nouka Baich</h1>
+        <p class="sub">River Champions</p>
+        <div class="spinner"></div>
+        <p class="hint">Loading the river…</p>
+      </div>
+    </section>
+
+    <section id="screen-menu" class="screen">
+      <div class="panel">
+        <div class="logo">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M60 6 C38 34 20 60 22 84 C24 102 40 114 60 114 C80 114 96 102 98 84 C100 60 82 34 60 6 Z" fill="#b06a3b" stroke="#7c4a27" stroke-width="4"/>
+            <path d="M60 26 L92 70 L60 75 Z" fill="#ffb648" stroke="#d99a2b" stroke-width="3"/>
+            <path d="M60 6 C45 22 34 40 32 58" fill="none" stroke="#7c4a27" stroke-width="4"/>
+          </svg>
+        </div>
+        <h1>Nouka Baich</h1>
+        <p class="sub">River Champions</p>
+        <p id="race-note" class="race-note"></p>
+
+        <button id="btn-play" class="btn btn-primary">PLAY</button>
+
+        <div class="controls">
+          <div class="controls-block">
+            <span class="kbd">W / ↑</span><span class="lbl">steer up (faster)</span>
+            <span class="kbd">S / ↓</span><span class="lbl">steer down</span>
+            <span class="kbd">A/D / ←→</span><span class="lbl">steer left / right</span>
+            <span class="kbd">SPACE</span><span class="lbl">sprint</span>
+            <span class="kbd">P / ESC</span><span class="lbl">pause</span>
+            <span class="kbd touch-kbd">DRAG</span><span class="lbl">touch: drag to steer</span>
+            <span class="kbd touch-kbd">HOLD</span><span class="lbl">touch: SPRINT button</span>
+          </div>
+        </div>
+
+        <div id="hs-wrap">
+          <div class="hs-title">Champions of the River</div>
+          <ol id="hs-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button id="btn-resume" class="btn btn-primary">Resume</button>
+        <button id="btn-restart" class="btn">Restart</button>
+        <button id="btn-quit" class="btn">Main Menu</button>
+      </div>
+    </section>
+
+    <section id="screen-results" class="screen">
+      <div class="panel">
+        <div id="result-badge" class="result-badge"></div>
+        <h2 id="result-title"></h2>
+        <p id="result-sub"></p>
+        <div id="result-score" class="result-score"></div>
+        <div id="result-breakdown" class="result-breakdown"></div>
+        <div id="result-hs" class="hs-wrap-small">
+          <div id="result-streak"></div>
+          <div id="result-hs-list"></div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-retry" class="btn btn-primary">Race Again</button>
+          <button id="btn-res-menu" class="btn">Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <button id="btn-mute" class="touch-btn small mute" aria-label="Toggle sound">♪</button>
+</div>
+
+<script src="src/assets.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/save.js"></script>
+<script src="src/input.js"></script>
+<script src="src/entities.js"></script>
+<script src="src/world.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/state.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

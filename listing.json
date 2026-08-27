@@ -1,0 +1,14 @@
+{
+  "tagline": "Race a traditional nouka down a winding river and out-paddle 3 rivals",
+  "description": "Steer a hand-drawn Bangladeshi rowing boat through a fast-scrolling, winding river. Dodge rocks and sandbanks, snag boost pickups, and ride currents to out-race 3 rival boats across a folk-festival landscape.",
+  "genres": ["Racing", "Arcade"],
+  "tags": ["river", "boat", "endless", "pickups", "challenge"],
+  "difficulty": "Easy",
+  "session_length": "3-5 min",
+  "cover_gradient": ["#1a3a5c", "#ffb648"],
+  "controls": [
+    {"label": "Steer", "keys": "Arrows / A-D / drag"},
+    {"label": "Sprint", "keys": "Space / hold BOOST"},
+    {"label": "Pause", "keys": "P / Esc"}
+  ]
+}
